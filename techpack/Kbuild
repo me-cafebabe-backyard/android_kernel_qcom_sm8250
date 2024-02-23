@@ -11,6 +11,7 @@ techpack-dirs += $(srctree)/techpack/camera-xiaomi-tablet
 else
 techpack-dirs += $(srctree)/techpack/camera
 endif
+techpack-dirs += $(srctree)/techpack/KernelSU
 obj-${TECHPACK} += stub/ $(addsuffix /,$(subst $(srctree)/techpack/,,$(techpack-dirs)))
 
 techpack-header-dirs := $(shell find $(srctree)/techpack -maxdepth 1 -mindepth 1 -type d -not -name ".*" -not -name "camera*")
