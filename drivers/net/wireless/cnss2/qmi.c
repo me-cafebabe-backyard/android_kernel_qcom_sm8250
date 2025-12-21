@@ -71,7 +71,7 @@
 #define QMI_WLFW_MAX_RECV_BUF_SIZE	SZ_8K
 
 #define QMI_WLFW_MAC_READY_TIMEOUT_MS	50
-#define QMI_WLFW_MAC_READY_MAX_RETRY	200
+#define QMI_WLFW_MAC_READY_MAX_RETRY	20
 
 #ifdef CONFIG_CNSS2_DEBUG
 static bool ignore_qmi_failure;
