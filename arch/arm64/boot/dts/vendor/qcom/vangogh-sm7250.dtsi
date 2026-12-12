@@ -303,6 +303,11 @@
 };
 */
 
+/* The haptic motor is AW8624, not the unused PM7250B LDO vibrator. */
+&pm7250b_vib {
+	status = "disabled";
+};
+
 &pm7250b_gpios {
 	smb_stat {
 		smb_stat_default: smb_stat_default {
