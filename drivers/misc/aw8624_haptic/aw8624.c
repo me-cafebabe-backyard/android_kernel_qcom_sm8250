@@ -1273,7 +1273,7 @@ static int aw8624_rtp_trim_lra_calibration(struct aw8624 *aw8624)
 	if (fre_val == 1 || fre_val == 0)
 		theory_time = (aw8624->rtp_len / 48000) * 1000000; /*48K */
 
-	printk("microsecond:%ld  theory_time = %d\n", aw8624->microsecond, theory_time);
+	pr_debug("microsecond:%ld  theory_time = %d\n", aw8624->microsecond, theory_time);
 
 	lra_rtim_code = aw8624_clock_OSC_trim_calibration(theory_time, aw8624->microsecond);
 	if (lra_rtim_code > 0) {
@@ -1841,7 +1841,7 @@ static int aw8624_haptic_f0_calibration(struct aw8624 *aw8624)
 			}
 		}
 		if (aw8624->chipid_flag == 1) {
-			printk("%s  %d aw8624->chipid_flag = 1 \n", __func__, __LINE__);
+			pr_debug("%s  %d aw8624->chipid_flag = 1 \n", __func__, __LINE__);
 			if (f0_cali_step > 31)
 				f0_cali_lra = (char)f0_cali_step - 32;
 			else
@@ -1855,7 +1855,7 @@ static int aw8624_haptic_f0_calibration(struct aw8624 *aw8624)
 			}
 		}
 		aw8624->f0_calib_data = (int)f0_cali_lra;
-		printk("%s f0_cali_lra=%d\n", __func__, (int)f0_cali_lra);
+		pr_debug("%s f0_cali_lra=%d\n", __func__, (int)f0_cali_lra);
 
 		/* update cali step */
 		aw8624_i2c_write(aw8624, AW8624_REG_TRIM_LRA,
@@ -2445,7 +2445,7 @@ static int aw8624_parse_dt(struct device *dev, struct aw8624 *aw8624,
 	struct qti_hap_effect *effect;
 	int rc = 0, tmp, i = 0, j, m;
 
-	printk("%s  %d enter\n", __func__, __LINE__);
+	pr_debug("%s  %d enter\n", __func__, __LINE__);
 	aw8624->reset_gpio = of_get_named_gpio(np, "reset-gpio", 0);
 	if (aw8624->reset_gpio < 0) {
 		dev_err(dev,
@@ -2464,93 +2464,93 @@ static int aw8624_parse_dt(struct device *dev, struct aw8624 *aw8624,
 
 	val = of_property_read_u32(np, "vib_mode", &aw8624->info.mode);
 	if (val != 0)
-		printk("vib_mode not found\n");
+		pr_debug("vib_mode not found\n");
 	val = of_property_read_u32(np, "vib_f0_pre", &aw8624->info.f0_pre);
 	if (val != 0)
-		printk("vib_f0_pre not found\n");
+		pr_debug("vib_f0_pre not found\n");
 	val =
 	    of_property_read_u32(np, "vib_f0_cali_percen",
 				 &aw8624->info.f0_cali_percen);
 	if (val != 0)
-		printk("vib_f0_cali_percen not found\n");
+		pr_debug("vib_f0_cali_percen not found\n");
 	val =
 	    of_property_read_u32(np, "vib_cont_drv_lev",
 				 &aw8624->info.cont_drv_lvl);
 	if (val != 0)
-		printk("vib_cont_drv_lev not found\n");
+		pr_debug("vib_cont_drv_lev not found\n");
 	val =
 	    of_property_read_u32(np, "vib_cont_drv_lvl_ov",
 				 &aw8624->info.cont_drv_lvl_ov);
 	if (val != 0)
-		printk("vib_cont_drv_lvl_ov not found\n");
+		pr_debug("vib_cont_drv_lvl_ov not found\n");
 	val = of_property_read_u32(np, "vib_cont_td", &aw8624->info.cont_td);
 	if (val != 0)
-		printk("vib_cont_td not found\n");
+		pr_debug("vib_cont_td not found\n");
 	val =
 	    of_property_read_u32(np, "vib_cont_zc_thr",
 				 &aw8624->info.cont_zc_thr);
 	if (val != 0)
-		printk("vib_cont_zc_thr not found\n");
+		pr_debug("vib_cont_zc_thr not found\n");
 	val =
 	    of_property_read_u32(np, "vib_cont_num_brk",
 				 &aw8624->info.cont_num_brk);
 	if (val != 0)
-		printk("vib_cont_num_brk not found\n");
+		pr_debug("vib_cont_num_brk not found\n");
 	val = of_property_read_u32(np, "vib_f0_coeff", &aw8624->info.f0_coeff);
 	if (val != 0)
-		printk("vib_f0_coeff not found\n");
+		pr_debug("vib_f0_coeff not found\n");
 
 	val = of_property_read_u32(np, "vib_tset", &aw8624->info.tset);
 	if (val != 0)
-		printk("%s vib_tset not found\n", __func__);
+		pr_debug("%s vib_tset not found\n", __func__);
 
 	val = of_property_read_u32(np, "vib_r_spare", &aw8624->info.r_spare);
 	if (val != 0)
-		printk("%s vib_r_spare not found\n", __func__);
+		pr_debug("%s vib_r_spare not found\n", __func__);
 
 	val = of_property_read_u32_array(np, "vib_f0_trace_parameter",
 					 f0_trace_parameter,
 					 ARRAY_SIZE(f0_trace_parameter));
 	if (val != 0)
-		printk("%s vib_f0_trace_parameter not found\n", __func__);
+		pr_debug("%s vib_f0_trace_parameter not found\n", __func__);
 	memcpy(aw8624->info.f0_trace_parameter, f0_trace_parameter,
 	       sizeof(f0_trace_parameter));
 	val =
 	    of_property_read_u32_array(np, "vib_bemf_config", bemf_config,
 				       ARRAY_SIZE(bemf_config));
 	if (val != 0)
-		printk("%s vib_bemf_config not found\n", __func__);
+		pr_debug("%s vib_bemf_config not found\n", __func__);
 	memcpy(aw8624->info.bemf_config, bemf_config, sizeof(bemf_config));
 
 	//val =
 	//    of_property_read_u32_array(np, "vib_trig_config", trig_config,
 	//			       ARRAY_SIZE(trig_config));
 	//if (val != 0)
-	//	printk("%s vib_trig_config not found\n", __func__);
+	//	pr_debug("%s vib_trig_config not found\n", __func__);
 	//memcpy(aw8624->info.trig_config, trig_config, sizeof(trig_config));
 
 	val =
 	    of_property_read_u32_array(np, "vib_rtp_time", rtp_time,
 				       ARRAY_SIZE(rtp_time));
 	if (val != 0)
-		printk("%s vib_rtp_time not found\n", __func__);
+		pr_debug("%s vib_rtp_time not found\n", __func__);
 	memcpy(aw8624->info.rtp_time, rtp_time, sizeof(rtp_time));
 
 	val =
 	    of_property_read_u32(np, "vib_effect_id_boundary",
 				 &aw8624->info.effect_id_boundary);
 	if (val != 0)
-		printk("%s vib_effect_id_boundary not found\n", __func__);
+		pr_debug("%s vib_effect_id_boundary not found\n", __func__);
 	val =
 	    of_property_read_u32(np, "vib_gain_flag",
 				 &aw8624->info.gain_flag);
 	if (val != 0)
-		printk("%s vib_gain_flag not found\n", __func__);
+		pr_debug("%s vib_gain_flag not found\n", __func__);
 	val =
 	    of_property_read_u32(np, "vib_effect_max",
 				 &aw8624->info.effect_max);
 	if (val != 0)
-		printk("%s vib_effect_max not found\n", __func__);
+		pr_debug("%s vib_effect_max not found\n", __func__);
 	val = of_property_read_u32(np, "vib_func_parameter1",
 		&aw8624->info.parameter1);
 	if (val != 0)
@@ -2577,37 +2577,37 @@ static int aw8624_parse_dt(struct device *dev, struct aw8624 *aw8624,
 		return -ENOMEM;
 
 	aw8624->effects_count = tmp;
-	printk("%s ---%d aw8624->effects_count=%d\n", __func__, __LINE__, aw8624->effects_count);
+	pr_debug("%s ---%d aw8624->effects_count=%d\n", __func__, __LINE__, aw8624->effects_count);
 	for_each_available_child_of_node(np, child_node) {
-		printk("%s  %d  i=%d\n", __func__, __LINE__, i);
+		pr_debug("%s  %d  i=%d\n", __func__, __LINE__, i);
 		effect = &aw8624->predefined[i++];
-		printk("%s  %d  i=%d\n", __func__, __LINE__, i);
+		pr_debug("%s  %d  i=%d\n", __func__, __LINE__, i);
 		rc = of_property_read_u32(child_node, "qcom,effect-id",
 					  &effect->id);
 		if (rc != 0) {
-			printk("%s Read qcom,effect-id failed\n", __func__);
+			pr_debug("%s Read qcom,effect-id failed\n", __func__);
 		}
-		printk(" 20190420_dt effect_id: %d\n", effect->id);
+		pr_debug(" 20190420_dt effect_id: %d\n", effect->id);
 
-		printk("%s ---%d \n", __func__, __LINE__);
+		pr_debug("%s ---%d \n", __func__, __LINE__);
 		effect->vmax_mv = config->vmax_mv;
 		rc = of_property_read_u32(child_node, "qcom,wf-vmax-mv", &tmp);
 		if (rc != 0)
-			printk("%s  Read qcom,wf-vmax-mv failed !\n", __func__);
+			pr_debug("%s  Read qcom,wf-vmax-mv failed !\n", __func__);
 		else
 			effect->vmax_mv = tmp;
 
-		printk("%s ---%d effect->vmax_mv =%d \n", __func__, __LINE__, effect->vmax_mv);
+		pr_debug("%s ---%d effect->vmax_mv =%d \n", __func__, __LINE__, effect->vmax_mv);
 		rc = of_property_count_elems_of_size(child_node,
 						     "qcom,wf-pattern",
 						     sizeof(u8));
 		if (rc < 0) {
-			printk("%s Count qcom,wf-pattern property failed !\n",
+			pr_debug("%s Count qcom,wf-pattern property failed !\n",
 			       __func__);
 		} else if (rc == 0) {
-			printk("%s qcom,wf-pattern has no data\n", __func__);
+			pr_debug("%s qcom,wf-pattern has no data\n", __func__);
 		}
-		printk("%s ---%d \n", __func__, __LINE__);
+		pr_debug("%s ---%d \n", __func__, __LINE__);
 
 		effect->pattern_length = rc;
 		effect->pattern = devm_kcalloc(aw8624->dev,
@@ -2618,26 +2618,26 @@ static int aw8624_parse_dt(struct device *dev, struct aw8624 *aw8624,
 					       effect->pattern,
 					       effect->pattern_length);
 		if (rc < 0) {
-			printk("%s Read qcom,wf-pattern property failed !\n",
+			pr_debug("%s Read qcom,wf-pattern property failed !\n",
 			       __func__);
 		}
-		printk("%s %d  effect->pattern_length=%d  effect->pattern=%p \n", __func__, __LINE__,
+		pr_debug("%s %d  effect->pattern_length=%d  effect->pattern=%p \n", __func__, __LINE__,
 			effect->pattern_length, effect->pattern);
 
 		effect->play_rate_us = config->play_rate_us;
 		rc = of_property_read_u32(child_node, "qcom,wf-play-rate-us",
 					  &tmp);
 		if (rc < 0)
-			printk("%s Read qcom,wf-play-rate-us failed !\n",
+			pr_debug("%s Read qcom,wf-play-rate-us failed !\n",
 			       __func__);
 		else
 			effect->play_rate_us = tmp;
-		printk("%s ---%d effect->play_rate_us=%d \n", __func__, __LINE__, effect->play_rate_us);
+		pr_debug("%s ---%d effect->play_rate_us=%d \n", __func__, __LINE__, effect->play_rate_us);
 
 		rc = of_property_read_u32(child_node, "qcom,wf-repeat-count",
 					  &tmp);
 		if (rc < 0) {
-			printk("%s Read  qcom,wf-repeat-count failed !\n",
+			pr_debug("%s Read  qcom,wf-repeat-count failed !\n",
 			       __func__);
 		} else {
 			for (j = 0; j < ARRAY_SIZE(wf_repeat); j++)
@@ -2647,12 +2647,12 @@ static int aw8624_parse_dt(struct device *dev, struct aw8624 *aw8624,
 			effect->wf_repeat_n = j;
 		}
 
-		printk("%s ---%d \n", __func__, __LINE__);
+		pr_debug("%s ---%d \n", __func__, __LINE__);
 
 		rc = of_property_read_u32(child_node, "qcom,wf-s-repeat-count",
 					  &tmp);
 		if (rc < 0) {
-			printk("%s Read  qcom,wf-s-repeat-count failed !\n",
+			pr_debug("%s Read  qcom,wf-s-repeat-count failed !\n",
 			       __func__);
 		} else {
 			for (j = 0; j < ARRAY_SIZE(wf_s_repeat); j++)
@@ -2662,7 +2662,7 @@ static int aw8624_parse_dt(struct device *dev, struct aw8624 *aw8624,
 			effect->wf_s_repeat_n = j;
 		}
 
-		printk("%s ---%d \n", __func__, __LINE__);
+		pr_debug("%s ---%d \n", __func__, __LINE__);
 
 		effect->lra_auto_res_disable = of_property_read_bool(child_node,
 								     "qcom,lra-auto-resonance-disable");
@@ -2674,7 +2674,7 @@ static int aw8624_parse_dt(struct device *dev, struct aw8624 *aw8624,
 			continue;
 
 		if (tmp > HAP_BRAKE_PATTERN_MAX) {
-			printk
+			pr_debug
 			    ("%s wf-brake-pattern shouldn't be more than %d bytes\n",
 			     __func__, HAP_BRAKE_PATTERN_MAX);
 		}
@@ -2683,7 +2683,7 @@ static int aw8624_parse_dt(struct device *dev, struct aw8624 *aw8624,
 					       "qcom,wf-brake-pattern",
 					       effect->brake, tmp);
 		if (rc < 0) {
-			printk("%s Failed to get wf-brake-pattern !\n",
+			pr_debug("%s Failed to get wf-brake-pattern !\n",
 			       __func__);
 		}
 
@@ -2691,47 +2691,47 @@ static int aw8624_parse_dt(struct device *dev, struct aw8624 *aw8624,
 	}
 
 	for (j = 0; j < i; j++) {
-		printk(" 20190420_dt       effect_id: %d\n",
+		pr_debug(" 20190420_dt       effect_id: %d\n",
 		       aw8624->predefined[j].id);
-		printk(" 20190420_dt       vmax: %d mv\n",
+		pr_debug(" 20190420_dt       vmax: %d mv\n",
 		       aw8624->predefined[j].vmax_mv);
-		printk("20190420_dt        play_rate: %d us\n",
+		pr_debug("20190420_dt        play_rate: %d us\n",
 		       aw8624->predefined[j].play_rate_us);
 		for (m = 0; m < aw8624->predefined[j].pattern_length; m++)
-			printk("20190420_dt     pattern[%d]: 0x%x\n", m,
+			pr_debug("20190420_dt     pattern[%d]: 0x%x\n", m,
 			       aw8624->predefined[j].pattern[m]);
 		for (m = 0; m < aw8624->predefined[j].brake_pattern_length; m++)
-			printk("20190420_dt     brake_pattern[%d]: 0x%x\n", m,
+			pr_debug("20190420_dt     brake_pattern[%d]: 0x%x\n", m,
 			       aw8624->predefined[j].brake[m]);
-		printk("20190420_dt         brake_en: %d\n",
+		pr_debug("20190420_dt         brake_en: %d\n",
 		       aw8624->predefined[j].brake_en);
-		printk("20190420_dt        wf_repeat_n: %d\n",
+		pr_debug("20190420_dt        wf_repeat_n: %d\n",
 		       aw8624->predefined[j].wf_repeat_n);
-		printk("20190420_dt         wf_s_repeat_n: %d\n",
+		pr_debug("20190420_dt         wf_s_repeat_n: %d\n",
 		       aw8624->predefined[j].wf_s_repeat_n);
-		printk("20190420_dt         lra_auto_res_disable: %d\n",
+		pr_debug("20190420_dt         lra_auto_res_disable: %d\n",
 		       aw8624->predefined[j].lra_auto_res_disable);
 	}
-	printk(" 20190420_dt       aw8624->effects_count: %d\n",
+	pr_debug(" 20190420_dt       aw8624->effects_count: %d\n",
 	       aw8624->effects_count);
-	printk(" 20190420_dt       aw8624->effect_id_boundary: %d\n",
+	pr_debug(" 20190420_dt       aw8624->effect_id_boundary: %d\n",
 	       aw8624->info.effect_id_boundary);
-	printk(" 20190420_dt       aw8624->effect_max: %d\n",
+	pr_debug(" 20190420_dt       aw8624->effect_max: %d\n",
 	       aw8624->info.effect_max);
-	printk(" 20190420_dt       aw8624->info.cont_drv_lvl: %d\n",
+	pr_debug(" 20190420_dt       aw8624->info.cont_drv_lvl: %d\n",
 		   aw8624->info.cont_drv_lvl);
-	printk(" 20190420_dt       aw8624->info.cont_drv_lvl_ov: %d\n",
+	pr_debug(" 20190420_dt       aw8624->info.cont_drv_lvl_ov: %d\n",
 		   aw8624->info.cont_drv_lvl_ov);
-	printk(" 20190420_dt       aw8624->info.gain_flag: %d\n",
+	pr_debug(" 20190420_dt       aw8624->info.gain_flag: %d\n",
 		   aw8624->info.gain_flag);
 	for (i = 0; i < 3; i++)
 		for (j = 0; j < 5; j++)
-			printk(" 20190420_dt       aw8624->info.trig_config[%d][%d]: %d\n",
+			pr_debug(" 20190420_dt       aw8624->info.trig_config[%d][%d]: %d\n",
 				i, j, aw8624->info.trig_config[i][j]);
 	for (i = 0; i < 175; i++)
-		printk(" 20190420_dt       aw8624->info.rtp_time[%d]: %d\n",
+		pr_debug(" 20190420_dt       aw8624->info.rtp_time[%d]: %d\n",
 		   i, aw8624->info.rtp_time[i]);
-	printk(" 20190420_dt       aw8624->info.parameter1: 0x%x\n",
+	pr_debug(" 20190420_dt       aw8624->info.parameter1: 0x%x\n",
 	       aw8624->info.parameter1);
 	return 0;
 }
@@ -2741,7 +2741,7 @@ static inline void get_play_length(struct qti_hap_play_info *play,
 {
 	struct qti_hap_effect *effect = play->effect;
 	int tmp;
-	printk("%s  %d enter\n", __func__, __LINE__);
+	pr_debug("%s  %d enter\n", __func__, __LINE__);
 
 	tmp = effect->pattern_length * effect->play_rate_us;
 	tmp *= wf_s_repeat[effect->wf_s_repeat_n];
@@ -2772,7 +2772,7 @@ static int aw8624_haptics_upload_effect(struct input_dev *dev,
 	if (hrtimer_active(&aw8624->timer)) {
 		rem = hrtimer_get_remaining(&aw8624->timer);
 		time_us = ktime_to_us(rem);
-		printk("waiting for playing clear sequence: %lld us\n",
+		pr_debug("waiting for playing clear sequence: %lld us\n",
 			time_us);
 		usleep_range(time_us, time_us + 100);
 	}
@@ -2819,7 +2819,7 @@ static int aw8624_haptics_upload_effect(struct input_dev *dev,
 		play->vmax_mv = effect->u.periodic.magnitude; /*vmax level*/
 		//if (aw8624->info.gain_flag == 1)
 		//	play->vmax_mv = AW8624_LIGHT_MAGNITUDE;
-		//printk("%s  %d  aw8624->play.vmax_mv = 0x%x\n", __func__, __LINE__, aw8624->play.vmax_mv);
+		//pr_debug("%s  %d  aw8624->play.vmax_mv = 0x%x\n", __func__, __LINE__, aw8624->play.vmax_mv);
 
 		if (aw8624->effect_id < 0 ||
 			aw8624->effect_id > aw8624->info.effect_max) {
@@ -2885,17 +2885,17 @@ static int aw8624_haptics_playback(struct input_dev *dev, int effect_id,
 
 	if (aw8624->effect_type == FF_CONSTANT &&
 		aw8624->activate_mode == AW8624_HAPTIC_ACTIVATE_RAM_LOOP_MODE) {
-		printk("%s enter cont_mode \n", __func__);
+		pr_debug("%s enter cont_mode \n", __func__);
 		//schedule_work(&aw8624->vibrator_work);
 		queue_work(aw8624->work_queue, &aw8624->vibrator_work);
 	} else if (aw8624->effect_type == FF_PERIODIC &&
 		aw8624->activate_mode == AW8624_HAPTIC_ACTIVATE_RAM_MODE) {
-		printk("%s enter  ram_mode\n", __func__);
+		pr_debug("%s enter  ram_mode\n", __func__);
 		//schedule_work(&aw8624->vibrator_work)
 		queue_work(aw8624->work_queue, &aw8624->vibrator_work);;
 	} else if (aw8624->effect_type == FF_PERIODIC &&
 		aw8624->activate_mode == AW8624_HAPTIC_ACTIVATE_RTP_MODE) {
-		printk("%s enter  rtp_mode\n", __func__);
+		pr_debug("%s enter  rtp_mode\n", __func__);
 		//schedule_work(&aw8624->rtp_work);
 		queue_work(aw8624->work_queue, &aw8624->rtp_work);
 		//if we are in the play mode, force to exit
@@ -2976,7 +2976,7 @@ static ssize_t aw8624_activate_test_store(struct device *dev,
 	pr_debug("%s: aw8624->test_val=%d\n", __FUNCTION__, aw8624->test_val);
 
 	if (aw8624->test_val == 1) {
-		printk("%s  %d  \n", __func__, __LINE__);
+		pr_debug("%s  %d  \n", __func__, __LINE__);
 		aw8624->duration = 3000;
 
 		aw8624->state = 1;
@@ -2986,7 +2986,7 @@ static ssize_t aw8624_activate_test_store(struct device *dev,
 		queue_work(aw8624->work_queue, &aw8624->vibrator_work);
 	}
 	if (aw8624->test_val == 2) {
-		printk("%s  %d  \n", __func__, __LINE__);
+		pr_debug("%s  %d  \n", __func__, __LINE__);
 		mutex_lock(&aw8624->lock);
 		aw8624_haptic_set_wav_seq(aw8624, 0x00, 0x01);
 		aw8624_haptic_set_wav_seq(aw8624, 0x01, 0x01);
@@ -3045,15 +3045,15 @@ static int select_pin_ctl(struct aw8624 *aw8624, const char *name)
 			rc = pinctrl_select_state(aw8624->aw8624_pinctrl,
 					aw8624->pinctrl_state[i]);
 			if (rc)
-				printk("cannot select '%s'\n", name);
+				pr_debug("cannot select '%s'\n", name);
 			else
-				printk("Selected '%s'\n", name);
+				pr_debug("Selected '%s'\n", name);
 			goto exit;
 		}
 	}
 
 	rc = -EINVAL;
-	printk("%s:'%s' not found\n", __func__, name);
+	pr_debug("%s:'%s' not found\n", __func__, name);
 
 exit:
 	return rc;
@@ -3077,10 +3077,10 @@ static int aw8624_hw_reset(struct aw8624 *aw8624)
 	if (!aw8624->enable_pin_control) {
 		if (aw8624 && gpio_is_valid(aw8624->reset_gpio)) {
 			gpio_set_value_cansleep(aw8624->reset_gpio, 0);
-			printk("%s pull down1\n", __func__);
+			pr_debug("%s pull down1\n", __func__);
 			msleep(5);
 			gpio_set_value_cansleep(aw8624->reset_gpio, 1);
-			printk("%s pull up1\n", __func__);
+			pr_debug("%s pull up1\n", __func__);
 			msleep(5);
 		} else {
 			dev_err(aw8624->dev, "%s:  failed\n", __func__);
@@ -3580,7 +3580,7 @@ static ssize_t aw8624_cali_store(struct device *dev,
 	unsigned int val = 0;
 	int rc = 0;
 
-	printk("%s %d \n", __func__, __LINE__);
+	pr_debug("%s %d \n", __func__, __LINE__);
 
 	rc = kstrtouint(buf, 0, &val);
 	if (rc < 0)
@@ -4136,7 +4136,7 @@ aw8624_i2c_probe(struct i2c_client *i2c,
 	int i;
 #endif
 
-	printk("%s      enter\n", __func__);
+	pr_debug("%s      enter\n", __func__);
 	if (!i2c_check_functionality(i2c->adapter, I2C_FUNC_I2C)) {
 		dev_err(&i2c->dev, "check_functionality failed\n");
 		return -EIO;
@@ -4158,7 +4158,7 @@ aw8624_i2c_probe(struct i2c_client *i2c,
 	/* aw8624 rst & int */
 	if (np) {
 		ret = aw8624_parse_dt(&i2c->dev, aw8624, np);
-		printk("%s ---%d \n", __func__, __LINE__);
+		pr_debug("%s ---%d \n", __func__, __LINE__);
 		if (ret) {
 			dev_err(&i2c->dev,
 				"%s: failed to parse device tree node\n",
@@ -4174,11 +4174,11 @@ aw8624_i2c_probe(struct i2c_client *i2c,
 	aw8624->aw8624_pinctrl = devm_pinctrl_get(&i2c->dev);
 	if (IS_ERR(aw8624->aw8624_pinctrl)) {
 		if (PTR_ERR(aw8624->aw8624_pinctrl) == -EPROBE_DEFER) {
-			printk("pinctrl not ready\n");
+			pr_debug("pinctrl not ready\n");
 			rc = -EPROBE_DEFER;
 			return rc;
 		}
-		printk("Target does not use pinctrl\n");
+		pr_debug("Target does not use pinctrl\n");
 		aw8624->aw8624_pinctrl = NULL;
 		rc = -EINVAL;
 		return rc;
@@ -4188,17 +4188,17 @@ aw8624_i2c_probe(struct i2c_client *i2c,
 		struct pinctrl_state *state =
 			pinctrl_lookup_state(aw8624->aw8624_pinctrl, n);
 		if (IS_ERR(state)) {
-			printk("cannot find '%s'\n", n);
+			pr_debug("cannot find '%s'\n", n);
 			rc = -EINVAL;
 			//goto exit;
 		}
-		printk("found pin control %s\n", n);
+		pr_debug("found pin control %s\n", n);
 		aw8624->pinctrl_state[i] = state;
 		aw8624->enable_pin_control = 1;
 		aw8624_set_interrupt(aw8624);
 	}
 #endif
-	printk("%s ---%d \n", __func__, __LINE__);
+	pr_debug("%s ---%d \n", __func__, __LINE__);
 	if (!aw8624->enable_pin_control) {
 		if (gpio_is_valid(aw8624->reset_gpio)) {
 			ret = devm_gpio_request_one(&i2c->dev, aw8624->reset_gpio,
@@ -4237,7 +4237,7 @@ aw8624_i2c_probe(struct i2c_client *i2c,
 						gpio_to_irq(aw8624->irq_gpio),
 						NULL, aw8624_irq, irq_flags,
 						"aw8624", aw8624);
-		printk("%s aw8624_irq success.\n", __func__);
+		pr_debug("%s aw8624_irq success.\n", __func__);
 		if (ret != 0) {
 			dev_err(&i2c->dev, "%s: failed to request IRQ %d: %d\n",
 				__func__, gpio_to_irq(aw8624->irq_gpio), ret);
@@ -4247,7 +4247,7 @@ aw8624_i2c_probe(struct i2c_client *i2c,
 		dev_info(&i2c->dev, "%s skipping IRQ registration\n", __func__);
 		/* disable feature support if gpio was invalid */
 		aw8624->flags |= AW8624_FLAG_SKIP_INTERRUPTS;
-		printk("%s aw8624_irq failed.\n", __func__);
+		pr_debug("%s aw8624_irq failed.\n", __func__);
 	}
 
 	hrtimer_init(&aw8624->stop_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
