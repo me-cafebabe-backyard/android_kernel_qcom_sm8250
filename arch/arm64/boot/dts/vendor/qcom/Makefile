@@ -515,8 +515,32 @@ endif
 # Each board's dtbo is gated by its own CONFIG_MACH_XIAOMI_<BOARD> so a config
 # builds only the selected board, applied to the untouched CAF kona base dtbs.
 ifeq ($(CONFIG_BUILD_ARM64_DT_OVERLAY),y)
+dtbo-$(CONFIG_MACH_XIAOMI_ALIOTH) += xiaomi/alioth/alioth-sm8250-overlay.dtbo
+dtbo-$(CONFIG_MACH_XIAOMI_APOLLO) += xiaomi/apollo/apollo-sm8250-overlay.dtbo
+dtbo-$(CONFIG_MACH_XIAOMI_CAS) += xiaomi/cas/cas-sm8250-overlay.dtbo
+dtbo-$(CONFIG_MACH_XIAOMI_CMI) += xiaomi/cmi/cmi-sm8250-overlay.dtbo
+dtbo-$(CONFIG_MACH_XIAOMI_DAGU) += xiaomi/dagu/dagu-sm8250-overlay.dtbo
+dtbo-$(CONFIG_MACH_XIAOMI_ELISH) += xiaomi/elish/elish-sm8250-overlay.dtbo
+dtbo-$(CONFIG_MACH_XIAOMI_ENUMA) += xiaomi/enuma/enuma-sm8250-overlay.dtbo
+dtbo-$(CONFIG_MACH_XIAOMI_LMI) += xiaomi/lmi/lmi-sm8250-overlay.dtbo
+dtbo-$(CONFIG_MACH_XIAOMI_MUNCH) += xiaomi/munch/munch-sm8250-overlay.dtbo
 dtbo-$(CONFIG_MACH_XIAOMI_PIPA) += xiaomi/pipa/pipa-sm8250-overlay.dtbo
+dtbo-$(CONFIG_MACH_XIAOMI_PSYCHE) += xiaomi/psyche/psyche-sm8250-overlay.dtbo
+dtbo-$(CONFIG_MACH_XIAOMI_THYME) += xiaomi/thyme/thyme-sm8250-overlay.dtbo
+dtbo-$(CONFIG_MACH_XIAOMI_UMI) += xiaomi/umi/umi-sm8250-overlay.dtbo
+xiaomi/alioth/alioth-sm8250-overlay.dtbo-base := kona.dtb kona-v2.dtb kona-v2.1.dtb
+xiaomi/apollo/apollo-sm8250-overlay.dtbo-base := kona.dtb kona-v2.dtb kona-v2.1.dtb
+xiaomi/cas/cas-sm8250-overlay.dtbo-base := kona.dtb kona-v2.dtb kona-v2.1.dtb
+xiaomi/cmi/cmi-sm8250-overlay.dtbo-base := kona.dtb kona-v2.dtb kona-v2.1.dtb
+xiaomi/dagu/dagu-sm8250-overlay.dtbo-base := kona.dtb kona-v2.dtb kona-v2.1.dtb
+xiaomi/elish/elish-sm8250-overlay.dtbo-base := kona.dtb kona-v2.dtb kona-v2.1.dtb
+xiaomi/enuma/enuma-sm8250-overlay.dtbo-base := kona.dtb kona-v2.dtb kona-v2.1.dtb
+xiaomi/lmi/lmi-sm8250-overlay.dtbo-base := kona.dtb kona-v2.dtb kona-v2.1.dtb
+xiaomi/munch/munch-sm8250-overlay.dtbo-base := kona.dtb kona-v2.dtb kona-v2.1.dtb
 xiaomi/pipa/pipa-sm8250-overlay.dtbo-base := kona.dtb kona-v2.dtb kona-v2.1.dtb
+xiaomi/psyche/psyche-sm8250-overlay.dtbo-base := kona.dtb kona-v2.dtb kona-v2.1.dtb
+xiaomi/thyme/thyme-sm8250-overlay.dtbo-base := kona.dtb kona-v2.dtb kona-v2.1.dtb
+xiaomi/umi/umi-sm8250-overlay.dtbo-base := kona.dtb kona-v2.dtb kona-v2.1.dtb
 endif
 
 always		:= $(dtb-y)
