@@ -511,6 +511,14 @@ dtb-$(CONFIG_ARCH_SDM429) += sdm429-mtp.dtb \
 	sda429-cdp.dtb
 endif
 
+# Xiaomi SM8250 overlayed device trees (sources under the xiaomi/ subdirectory).
+# Each board's dtbo is gated by its own CONFIG_MACH_XIAOMI_<BOARD> so a config
+# builds only the selected board, applied to the untouched CAF kona base dtbs.
+ifeq ($(CONFIG_BUILD_ARM64_DT_OVERLAY),y)
+dtbo-$(CONFIG_MACH_XIAOMI_PIPA) += xiaomi/pipa/pipa-sm8250-overlay.dtbo
+xiaomi/pipa/pipa-sm8250-overlay.dtbo-base := kona.dtb kona-v2.dtb kona-v2.1.dtb
+endif
+
 always		:= $(dtb-y)
 subdir-y	:= $(dts-dirs)
 clean-files    := *.dtb *.dtbo
