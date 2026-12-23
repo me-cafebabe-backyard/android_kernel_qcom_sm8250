@@ -22,3 +22,4 @@ obj-$(CONFIG_TOUCHSCREEN_NT36532_HOSTDL_SPI) += drivers/input/touchscreen/nt3653
 obj-$(CONFIG_TOUCHSCREEN_GOODIX_GTX8) += drivers/input/touchscreen/goodix_driver_gt9886/
 obj-$(CONFIG_TOUCHSCREEN_ST_FTS_V521) += drivers/input/touchscreen/fts_521/
 obj-$(CONFIG_TOUCHSCREEN_ST_FTS_V521_SPI) += drivers/input/touchscreen/fts_spi/
+obj-$(CONFIG_TOUCHSCREEN_FOCALTECH) += drivers/input/touchscreen/focaltech_spi/
