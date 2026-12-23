@@ -1,5 +1,5 @@
 /************************************************************************
-* Copyright (C) 2012-2018, Focaltech Systems (R)£¬All Rights Reserved.
+* Copyright (C) 2012-2018, Focaltech Systems (R)ï¿½ï¿½All Rights Reserved.
 *
 * File Name: focaltech_test_ini.c
 *
@@ -51,7 +51,7 @@ int fts_strncmp(const char *cs, const char *ct, size_t count)
 /*************************************************************
 Function:  Get the value of key
 Input: char * filedata; char * section; char * key
-Output: char * value¡¡key
+Output: char * valueï¿½ï¿½key
 Return: 0	   SUCCESS
 		-1	  can not find section
 		-2	  can not find key
@@ -340,7 +340,7 @@ int ini_get_key_data(char *filedata)
 		}
 		strlcpy(test_data.ini_data[test_data.ini_keyword_num]
 				.section_name,
-			tmsection_name, strlen(tmsection_name) + 1);
+			tmsection_name, MAX_KEYWORD_NAME_LEN);
 		test_data.ini_data[test_data.ini_keyword_num].section_name_len =
 			strlen(tmsection_name);
 
