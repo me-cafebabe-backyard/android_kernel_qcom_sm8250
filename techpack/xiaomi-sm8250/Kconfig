@@ -4,5 +4,6 @@
 
 source "techpack/xiaomi-sm8250/drivers/input/misc/aw8697_haptic/Kconfig"
 source "techpack/xiaomi-sm8250/drivers/input/touchscreen/xiaomi/Kconfig"
+source "techpack/xiaomi-sm8250/drivers/input/touchscreen/nt36532/Kconfig"
 source "techpack/xiaomi-sm8250/drivers/char/Kconfig"
 source "techpack/xiaomi-sm8250/drivers/misc/Kconfig"
