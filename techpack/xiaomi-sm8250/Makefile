@@ -13,4 +13,5 @@
 obj-$(CONFIG_INPUT_AW8697_HAPTIC) += drivers/input/misc/aw8697_haptic/
 obj-$(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE) += drivers/input/touchscreen/xiaomi/
 obj-y += drivers/char/
+obj-$(CONFIG_MACH_XIAOMI_SM8250) += drivers/gpu/drm/
 obj-y += drivers/misc/
