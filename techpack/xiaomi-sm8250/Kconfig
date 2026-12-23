@@ -11,5 +11,16 @@ source "techpack/xiaomi-sm8250/drivers/input/touchscreen/fts_spi/Kconfig"
 source "techpack/xiaomi-sm8250/drivers/input/touchscreen/focaltech_spi/Kconfig"
 source "techpack/xiaomi-sm8250/drivers/input/touchscreen/focaltech_touch/Kconfig"
 source "techpack/xiaomi-sm8250/drivers/input/touchscreen/focaltech_3658u/Kconfig"
+
+# Parent gate for the Himax chipset driver (dagu). In the drop this lives in the
+# shared drivers/input/touchscreen/Kconfig, which we do not import; define it
+# here so hxchipset/Kconfig's "depends on TOUCHSCREEN_HIMAX_CHIPSET" resolves.
+config TOUCHSCREEN_HIMAX_CHIPSET
+	bool "Himax touchpanel CHIPSET"
+	depends on I2C
+	help
+	  Say Y here if you have a Himax CHIPSET touchscreen.
+
+source "techpack/xiaomi-sm8250/drivers/input/touchscreen/hxchipset/Kconfig"
 source "techpack/xiaomi-sm8250/drivers/char/Kconfig"
 source "techpack/xiaomi-sm8250/drivers/misc/Kconfig"
