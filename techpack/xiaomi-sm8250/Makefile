@@ -10,11 +10,14 @@
 # The <linux/...> headers these drivers add live under include/ here; the
 # top-level Makefile puts techpack/xiaomi-sm8250/include on LINUXINCLUDE.
 
-obj-$(CONFIG_INPUT_AW8697_HAPTIC) += drivers/input/misc/aw8697_haptic/
-obj-$(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE) += drivers/input/touchscreen/xiaomi/
-obj-$(CONFIG_TOUCHSCREEN_NT36532_HOSTDL_SPI) += drivers/input/touchscreen/nt36532/
-obj-$(CONFIG_TOUCHSCREEN_GOODIX_GTX8) += drivers/input/touchscreen/goodix_driver_gt9886/
-obj-$(CONFIG_TOUCHSCREEN_ST_FTS_V521) += drivers/input/touchscreen/fts_521/
+# Order matters: keep infrastructure before the drivers that register with or
+# call into it, since some drivers expect the sysfs/hardware state an earlier
+# driver left behind (built-in init order follows this obj order).
 obj-y += drivers/char/
 obj-$(CONFIG_MACH_XIAOMI_SM8250) += drivers/gpu/drm/
 obj-y += drivers/misc/
+obj-$(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE) += drivers/input/touchscreen/xiaomi/
+obj-$(CONFIG_INPUT_AW8697_HAPTIC) += drivers/input/misc/aw8697_haptic/
+obj-$(CONFIG_TOUCHSCREEN_NT36532_HOSTDL_SPI) += drivers/input/touchscreen/nt36532/
+obj-$(CONFIG_TOUCHSCREEN_GOODIX_GTX8) += drivers/input/touchscreen/goodix_driver_gt9886/
+obj-$(CONFIG_TOUCHSCREEN_ST_FTS_V521) += drivers/input/touchscreen/fts_521/
