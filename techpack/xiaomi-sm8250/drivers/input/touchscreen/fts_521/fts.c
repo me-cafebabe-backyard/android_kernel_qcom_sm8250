@@ -224,7 +224,7 @@ static ssize_t fts_fwupdate_store(struct device *dev,
 	mode[1] = 1;
 
 	/* reading out firmware upgrade parameters */
-	sscanf(buf, "%100s %d %d", path, &mode[0], &mode[1]);
+	sscanf(buf, "%99s %d %d", path, &mode[0], &mode[1]);
 	logError(1, "%s fts_fwupdate_store: mode = %s \n", tag, path);
 
 	ret = flashProcedure(path, mode[0], mode[1]);
@@ -2469,7 +2469,7 @@ static ssize_t fts_edge_grip_value_show(struct device *dev,
 				grip_rcmd, sizeof(grip_rcmd) / sizeof(u8),
 				grip_value, sizeof(grip_value) / sizeof(u8));
 			snprintf(
-				buff, PAGE_SIZE,
+				buff, sizeof(buff),
 				"grip_value, type:%d, pos:%d, x_start:%d, y_start:%d, x_end:%d, y_end:%d\n",
 				type, pos, (grip_value[3] << 8) | grip_value[2],
 				(grip_value[1] << 8) | grip_value[0],
