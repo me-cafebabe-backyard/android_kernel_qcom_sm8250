@@ -13,6 +13,7 @@
 obj-$(CONFIG_INPUT_AW8697_HAPTIC) += drivers/input/misc/aw8697_haptic/
 obj-$(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE) += drivers/input/touchscreen/xiaomi/
 obj-$(CONFIG_TOUCHSCREEN_NT36532_HOSTDL_SPI) += drivers/input/touchscreen/nt36532/
+obj-$(CONFIG_TOUCHSCREEN_GOODIX_GTX8) += drivers/input/touchscreen/goodix_driver_gt9886/
 obj-y += drivers/char/
 obj-$(CONFIG_MACH_XIAOMI_SM8250) += drivers/gpu/drm/
 obj-y += drivers/misc/
