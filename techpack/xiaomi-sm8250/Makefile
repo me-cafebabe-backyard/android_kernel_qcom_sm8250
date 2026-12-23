@@ -23,3 +23,5 @@ obj-$(CONFIG_TOUCHSCREEN_GOODIX_GTX8) += drivers/input/touchscreen/goodix_driver
 obj-$(CONFIG_TOUCHSCREEN_ST_FTS_V521) += drivers/input/touchscreen/fts_521/
 obj-$(CONFIG_TOUCHSCREEN_ST_FTS_V521_SPI) += drivers/input/touchscreen/fts_spi/
 obj-$(CONFIG_TOUCHSCREEN_FOCALTECH) += drivers/input/touchscreen/focaltech_spi/
+obj-$(CONFIG_TOUCHSCREEN_FTS) += drivers/input/touchscreen/focaltech_touch/
+obj-$(CONFIG_TOUCHSCREEN_FOCALTECH_3658U) += drivers/input/touchscreen/focaltech_3658u/
