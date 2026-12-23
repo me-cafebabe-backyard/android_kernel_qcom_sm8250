@@ -419,6 +419,10 @@
 #define BTN_WHEEL		0x150
 #define BTN_GEAR_DOWN		0x150
 #define BTN_GEAR_UP		0x151
+/* Xiaomi addition (pipa-t-oss / ST FTS touch drivers use BTN_INFO); guarded, additions-only */
+#ifndef BTN_INFO
+#define BTN_INFO		0x152
+#endif
 
 #define KEY_OK			0x160
 #define KEY_SELECT		0x161
