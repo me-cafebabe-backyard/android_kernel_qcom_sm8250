@@ -11,4 +11,5 @@
 # top-level Makefile puts techpack/xiaomi-sm8250/include on LINUXINCLUDE.
 
 obj-$(CONFIG_INPUT_AW8697_HAPTIC) += drivers/input/misc/aw8697_haptic/
+obj-y += drivers/char/
 obj-y += drivers/misc/

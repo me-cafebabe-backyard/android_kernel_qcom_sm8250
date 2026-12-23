@@ -3,4 +3,5 @@
 # Xiaomi SM8250 out-of-tree device drivers.
 
 source "techpack/xiaomi-sm8250/drivers/input/misc/aw8697_haptic/Kconfig"
+source "techpack/xiaomi-sm8250/drivers/char/Kconfig"
 source "techpack/xiaomi-sm8250/drivers/misc/Kconfig"
