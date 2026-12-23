@@ -443,6 +443,12 @@ LINUXINCLUDE    := \
 		-I$(objtree)/include \
 		$(USERINCLUDE)
 
+# Xiaomi SM8250 out-of-tree drivers (techpack/xiaomi-sm8250) keep the <linux/...>
+# headers they add under techpack/xiaomi-sm8250/include; put that on the search
+# path. Unconditional like the other techpack includes: an unused -I is a no-op,
+# and CONFIG_* is not available yet (auto.conf is included further below).
+LINUXINCLUDE    += -I$(srctree)/techpack/xiaomi-sm8250/include
+
 KBUILD_AFLAGS   := -D__ASSEMBLY__
 KBUILD_CFLAGS   := -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs \
 		   -fno-strict-aliasing -fno-common -fshort-wchar \

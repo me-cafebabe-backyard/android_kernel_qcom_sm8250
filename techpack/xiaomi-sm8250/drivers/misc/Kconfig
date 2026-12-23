@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Xiaomi SM8250 misc drivers (from the pipa-t-oss OEM drop).
+
+config MMHARDWARE_OTHER_DETECTION
+	tristate "Register xiaomi mmhardware detection module"
+	default n
+	help
+	  This adds support for mmhardware detection

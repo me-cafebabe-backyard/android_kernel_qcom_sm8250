@@ -2,4 +2,6 @@ menu "Tech packages"
 
 source "techpack/data/Kconfig"
 
+source "techpack/xiaomi-sm8250/Kconfig"
+
 endmenu

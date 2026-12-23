@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Xiaomi SM8250 out-of-tree device drivers.
+#
+# Drivers added from the Xiaomi OEM drop live here, mirroring the in-tree
+# kernel directory layout (drivers/<subsys>/<...> -> this dir's drivers/<...>),
+# so the techpack auto-detect in techpack/Kbuild picks this directory up and
+# each board's CONFIG_MACH_XIAOMI_* / driver CONFIG_* selects what builds.
+#
+# The <linux/...> headers these drivers add live under include/ here; the
+# top-level Makefile puts techpack/xiaomi-sm8250/include on LINUXINCLUDE.
+
+obj-$(CONFIG_INPUT_AW8697_HAPTIC) += drivers/input/misc/aw8697_haptic/
+obj-y += drivers/misc/
