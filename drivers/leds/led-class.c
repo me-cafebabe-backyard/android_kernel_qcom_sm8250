@@ -93,8 +93,19 @@ static ssize_t max_brightness_store(struct device *dev,
 	if (ret)
 		return ret;
 
+/* Xiaomi addition (pipa-t-oss drop's drivers/leds/led-class.c, for its awinic
+ * LED drivers); guarded, additions-only
+ */
+#if IS_ENABLED(CONFIG_MACH_XIAOMI_SM8250)
+	if (state <= LED_FULL) {
+		led_cdev->max_brightness = state;
+		if (led_cdev->usr_brightness_req > 0)
+			led_set_brightness(led_cdev, led_cdev->usr_brightness_req);
+	}
+#else
 	led_cdev->max_brightness = state;
 	led_set_brightness(led_cdev, led_cdev->usr_brightness_req);
+#endif
 
 	return size;
 }
