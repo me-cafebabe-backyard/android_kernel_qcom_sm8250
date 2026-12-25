@@ -3,6 +3,8 @@
 # Xiaomi SM8250 out-of-tree device drivers.
 
 source "techpack/xiaomi-sm8250/drivers/input/misc/aw8697_haptic/Kconfig"
+# aw86927_haptic (munch) redefines the identical INPUT_AW8697_HAPTIC symbol;
+# its Kconfig stays unsourced as a snapshot, the one above provides it.
 source "techpack/xiaomi-sm8250/drivers/input/misc/xiaomi_keyboard/Kconfig"
 source "techpack/xiaomi-sm8250/drivers/input/keyboard/nanosic_driver/Kconfig"
 source "techpack/xiaomi-sm8250/drivers/input/keyboard/nanosic_driver_v2/Kconfig"

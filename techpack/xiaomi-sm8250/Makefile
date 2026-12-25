@@ -22,7 +22,16 @@ obj-$(CONFIG_MI_RECLAIM) += drivers/staging/mi-reclaim/
 obj-$(CONFIG_KEYBOARD_NANO_8030) += drivers/input/keyboard/nanosic_driver/
 obj-$(CONFIG_KEYBOARD_NANO_8030_V2) += drivers/input/keyboard/nanosic_driver_v2/
 obj-$(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE) += drivers/input/touchscreen/xiaomi/
+# The drop picks the awinic haptic dir with TARGET_PRODUCT env checks
+# (poussin -> aw8697_haptic_l10a, munch -> aw86927_haptic, else
+# aw8697_haptic); all three define the same CONFIG_INPUT_AW8697_HAPTIC.
+# poussin has no DT among the 13 boards, so only the munch split is needed
+# here, expressed with its board Kconfig instead of the build env.
+ifeq ($(CONFIG_MACH_XIAOMI_MUNCH),y)
+obj-$(CONFIG_INPUT_AW8697_HAPTIC) += drivers/input/misc/aw86927_haptic/
+else
 obj-$(CONFIG_INPUT_AW8697_HAPTIC) += drivers/input/misc/aw8697_haptic/
+endif
 obj-$(CONFIG_XIAOMI_KEYBOARD) += drivers/input/misc/xiaomi_keyboard/
 obj-$(CONFIG_TOUCHSCREEN_NT36532_HOSTDL_SPI) += drivers/input/touchscreen/nt36532/
 obj-$(CONFIG_TOUCHSCREEN_GOODIX_GTX8) += drivers/input/touchscreen/goodix_driver_gt9886/
