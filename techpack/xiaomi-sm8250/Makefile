@@ -18,6 +18,7 @@ obj-$(CONFIG_MACH_XIAOMI_SM8250) += drivers/gpu/drm/
 obj-y += drivers/misc/
 # Built as a module on every board, like the drop (no Kconfig symbol).
 obj-m += drivers/fragmention/
+obj-$(CONFIG_MI_RECLAIM) += drivers/staging/mi-reclaim/
 obj-$(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE) += drivers/input/touchscreen/xiaomi/
 obj-$(CONFIG_INPUT_AW8697_HAPTIC) += drivers/input/misc/aw8697_haptic/
 obj-$(CONFIG_TOUCHSCREEN_NT36532_HOSTDL_SPI) += drivers/input/touchscreen/nt36532/
