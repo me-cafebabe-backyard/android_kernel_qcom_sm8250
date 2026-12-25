@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Xiaomi SM8250 backlight drivers (from the pipa-t-oss OEM drop).
+
+config BACKLIGHT_KTZ8866
+	tristate "KTZ8866 Backlight"
+	depends on I2C && BACKLIGHT_CLASS_DEVICE
+	default n
+	help
+	  If you have a KTZ8866 say Y to enable the backlight driver.
+
+config BACKLIGHT_DUALKTZ8866
+	tristate "Dual KTZ8866 Backlight"
+	depends on I2C && BACKLIGHT_CLASS_DEVICE
+	default n
+	help
+	  If you have a KTZ8866 say Y to enable the backlight driver.
