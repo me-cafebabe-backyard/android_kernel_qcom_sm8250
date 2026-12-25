@@ -41,3 +41,4 @@ obj-$(CONFIG_TOUCHSCREEN_FOCALTECH) += drivers/input/touchscreen/focaltech_spi/
 obj-$(CONFIG_TOUCHSCREEN_FTS) += drivers/input/touchscreen/focaltech_touch/
 obj-$(CONFIG_TOUCHSCREEN_FOCALTECH_3658U) += drivers/input/touchscreen/focaltech_3658u/
 obj-$(CONFIG_TOUCHSCREEN_HIMAX_COMMON) += drivers/input/touchscreen/hxchipset/
+obj-y += drivers/leds/
