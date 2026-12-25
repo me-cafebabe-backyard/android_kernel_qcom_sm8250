@@ -21,6 +21,12 @@ config BOOTUP_RECLAIM
 	help
 	  reclaim global memory when bootup
 
+config GPIO_TESTING_MODE
+	tristate "A simple GPIO testing mode driver for sar controler"
+	default n
+	help
+	  Enable driver for a simple testing mode detection
+
 config PERF_HELPER
 	default y
 	help
