@@ -19,6 +19,7 @@ obj-y += drivers/misc/
 # Built as a module on every board, like the drop (no Kconfig symbol).
 obj-m += drivers/fragmention/
 obj-$(CONFIG_MI_RECLAIM) += drivers/staging/mi-reclaim/
+obj-$(CONFIG_AIROHA_GPS) += drivers/airoha/
 obj-$(CONFIG_KEYBOARD_NANO_8030) += drivers/input/keyboard/nanosic_driver/
 obj-$(CONFIG_KEYBOARD_NANO_8030_V2) += drivers/input/keyboard/nanosic_driver_v2/
 obj-$(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE) += drivers/input/touchscreen/xiaomi/
