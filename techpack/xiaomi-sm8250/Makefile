@@ -42,5 +42,13 @@ obj-$(CONFIG_TOUCHSCREEN_FOCALTECH) += drivers/input/touchscreen/focaltech_spi/
 obj-$(CONFIG_TOUCHSCREEN_FTS) += drivers/input/touchscreen/focaltech_touch/
 obj-$(CONFIG_TOUCHSCREEN_FOCALTECH_3658U) += drivers/input/touchscreen/focaltech_3658u/
 obj-$(CONFIG_TOUCHSCREEN_HIMAX_COMMON) += drivers/input/touchscreen/hxchipset/
+# Fingerprint (input/ Makefile order of the drops; only one goodix variant
+# per board - they share the "goodix,fingerprint" compatible).
+obj-$(CONFIG_FINGERPRINT_FPC_FOD) += drivers/input/fingerprint/fpc_fod/
+obj-$(CONFIG_FINGERPRINT_GOODIX_FOD) += drivers/input/fingerprint/goodix_fod/
+obj-$(CONFIG_FINGERPRINT_GOODIX_FOD_LMI) += drivers/input/fingerprint/goodix_fod_lmi/
+obj-$(CONFIG_FINGERPRINT_GOODIX_TA) += drivers/input/fingerprint/goodix/
+obj-$(CONFIG_FINGERPRINT_GOODIX_FOD_THY) += drivers/input/fingerprint/goodix_fod_thy/
+obj-$(CONFIG_FINGERPRINT_GOODIX_FOD_PSY) += drivers/input/fingerprint/goodix_fod_psy/
 obj-y += drivers/leds/
 obj-y += drivers/video/backlight/

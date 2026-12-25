@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Fingerprint drivers for Xiaomi SM8250 boards.
+#
+# Sources: the newest OEM drop branch carrying each driver (munch-s-oss,
+# which ships every variant). Parent gate adapted from the drops'
+# drivers/input/fingerprint/Kconfig - the base kernel has no
+# INPUT_FINGERPRINT symbol. fpc_tee is not imported: no board defconfig
+# enables it and the base fpr_FingerprintCard covers the TEE-style FPC
+# binding.
+
+menuconfig INPUT_FINGERPRINT
+	bool "Fingerprints"
+	help
+	  Say Y here, and a list of supported fingerprints will be displayed.
+	  This option doesn't affect the kernel.
+
+	  If unsure, say Y.
+
+if INPUT_FINGERPRINT
+
+source "techpack/xiaomi-sm8250/drivers/input/fingerprint/fpc_fod/Kconfig"
+source "techpack/xiaomi-sm8250/drivers/input/fingerprint/goodix_fod/Kconfig"
+source "techpack/xiaomi-sm8250/drivers/input/fingerprint/goodix_fod_lmi/Kconfig"
+source "techpack/xiaomi-sm8250/drivers/input/fingerprint/goodix/Kconfig"
+source "techpack/xiaomi-sm8250/drivers/input/fingerprint/goodix_fod_thy/Kconfig"
+source "techpack/xiaomi-sm8250/drivers/input/fingerprint/goodix_fod_psy/Kconfig"
+
+endif
