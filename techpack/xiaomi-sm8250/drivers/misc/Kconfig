@@ -7,3 +7,14 @@ config MMHARDWARE_OTHER_DETECTION
 	default n
 	help
 	  This adds support for mmhardware detection
+
+config BOOTUP_RECLAIM
+	bool "bootup reclaim"
+	default n
+	help
+	  reclaim global memory when bootup
+
+config PERF_HELPER
+	default y
+	help
+	  this module support record perf lock history and other perf messages.
