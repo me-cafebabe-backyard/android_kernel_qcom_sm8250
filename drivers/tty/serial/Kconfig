@@ -999,6 +999,17 @@ config SERIAL_MSM_GENI
 	    hardware.
 	    The driver supports console and High speed UART functions.
 
+# Xiaomi addition (pipa-t-oss OEM drop): the drop shipped the tablets' GENI
+# serial as a whole copied driver (msm_geni_serial_elish.c, an older-CAF
+# fork). Only its real delta is carried, as guarded in-place tweaks to the
+# stock driver, selected by this flag.
+config SERIAL_MSM_GENI_ELISH
+	bool "Xiaomi elish-family GENI serial tweaks"
+	depends on SERIAL_MSM_GENI
+	help
+	  Say Y here for the Xiaomi SM8250 tablets (elish/enuma/pipa/dagu),
+	  whose OEM drop adjusts the GENI serial RX stale-wait timing.
+
 config SERIAL_MSM_GENI_HALF_SAMPLING
 	bool "Changes clock divider which impacts sampling rate for QUP HW ver greater than 2.5.0"
 	help
@@ -1564,6 +1575,15 @@ config SERIAL_OWL_CONSOLE
 	help
 	  Say 'Y' here if you wish to use Actions Semiconductor S500/S900 UART
 	  as the system console.
+
+# Xiaomi addition (pipa-t-oss OEM drop)
+config FASTBOOT_CMD_CTRL_UART
+	bool "support fastboot oem uart-enable cmd"
+	depends on SERIAL_EARLYCON && SERIAL_MSM_GENI_CONSOLE && !CONSOLE_POLL
+	default n
+	help
+	  Say 'Y' here if you wish to use 'fastboot oem uart-enable' cmd to
+	  enable console in user build
 
 endmenu
 

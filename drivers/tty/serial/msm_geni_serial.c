@@ -106,6 +106,10 @@
 #define STALE_COUNT		(DEFAULT_BITS_PER_CHAR * STALE_TIMEOUT)
 #define SEC_TO_USEC		(1000000)
 #define STALE_DELAY		(1000) //10msec
+/* Xiaomi addition (pipa-t-oss drop's msm_geni_serial_elish.c); guarded */
+#if IS_ENABLED(CONFIG_SERIAL_MSM_GENI_ELISH)
+#define SYSTEM_DELAY		(500)
+#endif
 #define DEFAULT_BITS_PER_CHAR	(10)
 #define GENI_UART_NR_PORTS	(15)
 #define GENI_UART_CONS_PORTS	(1)
@@ -1539,7 +1543,12 @@ static int stop_rx_sequencer(struct uart_port *uport)
 	bool is_rx_active;
 	u32 dma_rx_status, s_irq_status;
 	int usage_count;
+/* Xiaomi addition (pipa-t-oss drop's msm_geni_serial_elish.c); guarded */
+#if IS_ENABLED(CONFIG_SERIAL_MSM_GENI_ELISH)
+	unsigned int stale_delay;
+#else
 	int iter = 0;
+#endif
 
 	IPC_LOG_MSG(port->ipc_log_misc, "%s\n", __func__);
 
@@ -1555,6 +1564,17 @@ static int stop_rx_sequencer(struct uart_port *uport)
 	if (!uart_console(uport)) {
 		if (!port->bypass_flow_control)
 			msm_geni_serial_set_manual_flow(false, port);
+/* Xiaomi addition (pipa-t-oss drop's msm_geni_serial_elish.c); guarded */
+#if IS_ENABLED(CONFIG_SERIAL_MSM_GENI_ELISH)
+		/*
+		 * Wait for twice the stale timeout at the current baud
+		 * plus a fixed margin for the interrupt and system
+		 * latencies, instead of the fixed ~10msec loop below.
+		 */
+		stale_delay = (STALE_COUNT * SEC_TO_USEC) / port->cur_baud;
+		stale_delay = (2 * stale_delay) + SYSTEM_DELAY;
+		udelay(stale_delay);
+#else
 		/*
 		 * Wait for the stale timeout around 10msec to happen
 		 * if there is any data pending in the rx fifo.
@@ -1566,6 +1586,7 @@ static int stop_rx_sequencer(struct uart_port *uport)
 			iter++;
 			udelay(10);
 		}
+#endif
 
 		dma_rx_status = geni_read_reg_nolog(uport->membase,
 						SE_DMA_RX_IRQ_STAT);
@@ -3181,10 +3202,25 @@ OF_EARLYCON_DECLARE(msm_geni_serial, "qcom,msm-geni-console",
 
 static int console_register(struct uart_driver *drv)
 {
+/* Xiaomi addition (pipa-t-oss OEM drop); guarded, additions-only */
+#ifdef CONFIG_FASTBOOT_CMD_CTRL_UART
+	if (!is_early_cons_enabled) {
+		pr_info("ignore console register\n");
+		return 0;
+	}
+#endif
+
 	return uart_register_driver(drv);
 }
 static void console_unregister(struct uart_driver *drv)
 {
+/* Xiaomi addition (pipa-t-oss OEM drop); guarded, additions-only */
+#ifdef CONFIG_FASTBOOT_CMD_CTRL_UART
+	if (!is_early_cons_enabled) {
+		pr_info("ignore console unregister\n");
+		return;
+	}
+#endif
 	uart_unregister_driver(drv);
 }
 
@@ -3424,6 +3460,17 @@ static int msm_geni_serial_probe(struct platform_device *pdev)
 								__func__);
 		return -ENODEV;
 	}
+
+/* Xiaomi addition (pipa-t-oss OEM drop); guarded, additions-only */
+#ifdef CONFIG_FASTBOOT_CMD_CTRL_UART
+	/*if earlycon is not enabled, we should ignore console
+	  driver prob*/
+	if (!is_early_cons_enabled &&
+		(!strcmp(id->compatible, "qcom,msm-geni-console"))) {
+			pr_info("ignore cons prob\n");
+		return -ENODEV;
+	}
+#endif
 
 	if (pdev->dev.of_node) {
 		if (drv->cons) {
