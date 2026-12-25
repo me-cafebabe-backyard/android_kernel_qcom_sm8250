@@ -3,6 +3,8 @@
 # Xiaomi SM8250 out-of-tree device drivers.
 
 source "techpack/xiaomi-sm8250/drivers/input/misc/aw8697_haptic/Kconfig"
+source "techpack/xiaomi-sm8250/drivers/input/keyboard/nanosic_driver/Kconfig"
+source "techpack/xiaomi-sm8250/drivers/input/keyboard/nanosic_driver_v2/Kconfig"
 source "techpack/xiaomi-sm8250/drivers/input/touchscreen/xiaomi/Kconfig"
 source "techpack/xiaomi-sm8250/drivers/input/touchscreen/nt36532/Kconfig"
 source "techpack/xiaomi-sm8250/drivers/input/touchscreen/goodix_driver_gt9886/Kconfig"
