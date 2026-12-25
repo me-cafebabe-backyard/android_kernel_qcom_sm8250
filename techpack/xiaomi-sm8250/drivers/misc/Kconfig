@@ -8,6 +8,13 @@ config MMHARDWARE_OTHER_DETECTION
 	help
 	  This adds support for mmhardware detection
 
+config SPI_XIAOMI_TP
+	bool
+	depends on SPI
+	default y if TOUCHSCREEN_NT36532_HOSTDL_SPI
+	help
+	  Say Y if want use xiaomi touch panel.
+
 config BOOTUP_RECLAIM
 	bool "bootup reclaim"
 	default n

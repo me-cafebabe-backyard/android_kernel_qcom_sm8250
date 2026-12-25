@@ -4,3 +4,4 @@
 
 obj-$(CONFIG_MMHARDWARE_OTHER_DETECTION) += mmhardware_others.o
 obj-y += perf_helper.o
+obj-$(CONFIG_SPI_XIAOMI_TP) += spi-xiaomi-tp.o
